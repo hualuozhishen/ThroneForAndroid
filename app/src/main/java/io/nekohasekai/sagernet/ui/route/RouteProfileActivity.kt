@@ -640,9 +640,9 @@ class RouteProfileActivity : ThemedActivity(R.layout.layout_route_profile) {
         )
 
         init {
-            binding.outboundProxy.text = OutboundIds.toName(OutboundIds.PROXY)
-            binding.outboundDirect.text = OutboundIds.toName(OutboundIds.DIRECT)
-            binding.outboundBlock.text = OutboundIds.toName(OutboundIds.BLOCK)
+            binding.outboundProxy.text = getString(R.string.route_outbound_proxy)
+            binding.outboundDirect.text = getString(R.string.route_outbound_direct)
+            binding.outboundBlock.text = getString(R.string.route_outbound_block)
             binding.outboundWarp.text = getString(R.string.route_outbound_no_exit)
             TooltipCompat.setTooltipText(binding.outboundWarp, getString(R.string.route_outbound_no_exit_hint))
             // Validation::Form: typing clears a field's mark, leaving the field checks it again.
