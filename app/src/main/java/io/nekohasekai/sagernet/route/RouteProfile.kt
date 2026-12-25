@@ -253,19 +253,19 @@ class RouteProfile {
                     name = "屏蔽 QUIC"
                     port = mutableListOf("443")
                     network = "udp"
-                    action = "reject"
+                    action = "route"
                     outbound_id = OutboundIds.BLOCK
                 },
                 RouteRule().apply {
                     name = "屏蔽广告"
                     rule_set = mutableListOf("geosite-category-ads-all")
-                    action = "reject"
+                    action = "route"
                     outbound_id = OutboundIds.BLOCK
                 },
                 RouteRule().apply {
                     name = "WebRTC"
                     protocol = "stun"
-                    action = "reject"
+                    action = "route"
                     outbound_id = OutboundIds.BLOCK
                 },
                 RouteRule().apply {
