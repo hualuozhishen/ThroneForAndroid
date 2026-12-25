@@ -95,7 +95,7 @@ abstract class SagerDatabase : RoomDatabase() {
                         "FOREIGN KEY(`route_profile_id`) REFERENCES `route_profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )"
                 )
                 db.execSQL(
-                    "INSERT INTO `route_profiles` (`id`, `name`, `default_outbound_id`) VALUES (1, 'Default', -1)"
+                    "INSERT INTO `route_profiles` (`id`, `name`, `default_outbound_id`) VALUES (1, '默认', -1)"
                 )
                 db.execSQL(
                     "INSERT INTO `route_rules` (`route_profile_id`, `rule_order`, `name`, `protocol`, `action`) " +
