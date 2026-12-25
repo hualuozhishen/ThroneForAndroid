@@ -530,9 +530,9 @@ class RouteRuleActivity : ThemedActivity(R.layout.layout_config_settings), OnPre
                 entries.add(label)
                 values.add(id.toString())
             }
-            add(OutboundIds.toName(OutboundIds.PROXY), OutboundIds.PROXY)
-            add(OutboundIds.toName(OutboundIds.DIRECT), OutboundIds.DIRECT)
-            add(OutboundIds.toName(OutboundIds.BLOCK), OutboundIds.BLOCK)
+            add(getString(R.string.route_outbound_proxy), OutboundIds.PROXY)
+            add(getString(R.string.route_outbound_direct), OutboundIds.DIRECT)
+            add(getString(R.string.route_outbound_block), OutboundIds.BLOCK)
             add(getString(R.string.route_outbound_no_exit), OutboundIds.WARP_BYPASS)
             if (current == OutboundIds.HIJACK_DNS) add("hijack-dns", OutboundIds.HIJACK_DNS)
             for ((id, label) in host.servers) add(label, id)
