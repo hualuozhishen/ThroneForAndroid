@@ -1017,6 +1017,9 @@
     <string name="route_rule_action">Action</string>
     <string name="route_rule_outbound">Outbound</string>
     <string name="route_rule_missing_server">Missing server (#%d)</string>
+<string name="route_outbound_proxy">Proxy</string>
+    <string name="route_outbound_direct">Direct</string>
+    <string name="route_outbound_block">Block</string>
     <string name="route_outbound_no_exit">Bypass WARP</string>
     <string name="route_outbound_no_exit_hint">Like Proxy, but skips WARP while it is on.</string>
     <string name="route_rule_reject_method">Reject method</string>
