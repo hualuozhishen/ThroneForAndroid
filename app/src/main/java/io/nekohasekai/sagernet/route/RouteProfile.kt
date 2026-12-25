@@ -245,7 +245,45 @@ class RouteProfile {
             return RouteRule.checkValue(attr, value, catalog)
         }
 
-        /** GetDefaultChain (RouteProfile.cpp:981-985). */
-        fun defaultProfile(): RouteProfile = RouteProfile().apply { name = "Default" }
+        /** GetDefaultChain (RouteProfile.cpp:981-985), seeded with the default rules, all enabled. */
+        fun defaultProfile(): RouteProfile = RouteProfile().apply {
+            name = "默认"
+            rules = mutableListOf(
+                RouteRule().apply {
+                    name = "屏蔽 QUIC"
+                    port = mutableListOf("443")
+                    network = "udp"
+                    action = "reject"
+                    outbound_id = OutboundIds.BLOCK
+                },
+                RouteRule().apply {
+                    name = "屏蔽广告"
+                    rule_set = mutableListOf("geosite-category-ads-all")
+                    action = "reject"
+                    outbound_id = OutboundIds.BLOCK
+                },
+                RouteRule().apply {
+                    name = "WebRTC"
+                    protocol = "stun"
+                    action = "reject"
+                    outbound_id = OutboundIds.BLOCK
+                },
+                RouteRule().apply {
+                    name = "中国 Play 商店规则"
+                    rule_set = mutableListOf("geosite-google")
+                    outbound_id = OutboundIds.PROXY
+                },
+                RouteRule().apply {
+                    name = "中国 域名规则"
+                    rule_set = mutableListOf("geosite-cn")
+                    outbound_id = OutboundIds.DIRECT
+                },
+                RouteRule().apply {
+                    name = "中国 IP 规则"
+                    rule_set = mutableListOf("geoip-cn")
+                    outbound_id = OutboundIds.DIRECT
+                },
+            )
+        }
     }
 }
