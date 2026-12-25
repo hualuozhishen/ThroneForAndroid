@@ -1190,6 +1190,9 @@
     <string name="route_rule_ip_version">IP 版本</string>
     <string name="route_rule_lines_hint">每行一条</string>
     <string name="route_rule_missing_server">服务器缺失（#%d）</string>
+    <string name="route_outbound_proxy">代理</string>
+    <string name="route_outbound_direct">直连</string>
+    <string name="route_outbound_block">拦截</string>
     <string name="route_outbound_no_exit">绕过 WARP</string>
     <string name="route_outbound_no_exit_hint">与“代理”相同，但在 WARP 开启时绕过 WARP。</string>
     <string name="route_rule_name">名称</string>
