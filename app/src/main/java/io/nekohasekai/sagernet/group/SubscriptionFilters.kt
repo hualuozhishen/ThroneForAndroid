@@ -45,7 +45,12 @@ internal object SubscriptionFilters {
      * removeFlagged (GroupUpdater.cpp:208-264): each profile is listed under the first enabled action that claims it.
      * The [members] are loaded only when an action is enabled.
      */
-    suspend fun removeFlagged(gid: Long, options: SubscriptionOptions, members: () -> List<ProxyEntity>): Outcome {
+    suspend fun removeFlagged(
+        gid: Long,
+        options: SubscriptionOptions,
+        deferRouteFallback: Boolean = false,
+        members: () -> List<ProxyEntity>,
+    ): Outcome {
         if (!options.removeDuplicates && !options.removeInsecure && !options.removeInvalid) return NONE
 
         val profiles = members()
@@ -88,7 +93,7 @@ internal object SubscriptionFilters {
         }
 
         if (doomed.isEmpty()) return NONE
-        val outcome = ProfileManager.batchDeleteProfiles(doomed)
+        val outcome = ProfileManager.batchDeleteProfiles(doomed, deferRouteFallback = deferRouteFallback)
         if (!outcome.ok) SubscriptionRefresh.dbError(gid)
         if (outcome.kept.isNotEmpty()) sections.append('\n').append(app.getString(R.string.subs_running_kept))
         sections.append(GroupRepo.hopNotice(outcome.clearedHops))
@@ -114,6 +119,7 @@ internal object SubscriptionFilters {
         rules: CountryRules,
         verdicts: MutableMap<String, String>,
         final: Boolean,
+        deferRouteFallback: Boolean = false,
     ): CountryOutcome {
         val untested = ArrayList<Long>()
         val refused = ArrayList<Long>()
@@ -145,7 +151,7 @@ internal object SubscriptionFilters {
         if (decide && accepted == 0) {
             report.append('\n').append(app.getString(R.string.subs_country_none_accepted, refused.size))
         } else if (decide) {
-            val deleted = ProfileManager.batchDeleteProfiles(refused)
+            val deleted = ProfileManager.batchDeleteProfiles(refused, deferRouteFallback = deferRouteFallback)
             if (!deleted.ok) SubscriptionRefresh.dbError(gid)
             for ((content, country) in refusedVerdicts) verdicts[content] = country
             report.append('\n').append(app.getString(R.string.subs_removed_countries, refusedNames.size)).append('\n')

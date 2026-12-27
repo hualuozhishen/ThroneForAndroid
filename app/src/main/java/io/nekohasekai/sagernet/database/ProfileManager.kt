@@ -6,6 +6,7 @@ import io.nekohasekai.sagernet.aidl.TrafficData
 import io.nekohasekai.sagernet.group.SubscriptionClient
 import io.nekohasekai.sagernet.ktx.Logs
 import io.nekohasekai.sagernet.outbound.Outbound
+import io.nekohasekai.sagernet.route.OutboundIds
 import java.io.IOException
 import java.sql.SQLException
 import java.util.concurrent.Callable
@@ -257,6 +258,7 @@ object ProfileManager {
             // In a group numbered 0..n-1, shifting the rows behind the gap is the same as renumbering them all.
             val order = dao.orderInGroup(profileId, groupId)?.takeIf { dao.isDense(groupId) }
             if (dao.deleteById(profileId) == 0) return@Callable false
+            fallbackRouteOutboundsLocked(listOf(profileId))
             if (order != null) dao.closeGap(groupId, order) else compactLocked(groupId)
             normalizePinsLocked(groupId)
             true
@@ -275,11 +277,14 @@ object ProfileManager {
      * [profileIds] the service is stopped if [stopRunning] (allow_stopping_active_profile), otherwise that profile is
      * kept. Each affected group is compacted and reloaded once, and groups lose the deleted ones as front/landing proxy
      * (ClearHopReferences). A delete that leaves the service running with a config built from a deleted profile gives
-     * the reload hint ([noteRestartNeeded]).
+     * the reload hint ([noteRestartNeeded]). Route rules naming a deleted profile fall back to the proxy outbound
+     * in the same transaction, unless [deferRouteFallback] leaves them dangling for a subscription refresh to
+     * rebind by name first ([io.nekohasekai.sagernet.group.SubscriptionRouteRebind] then falls back the rest).
      */
     suspend fun batchDeleteProfiles(
         profileIds: List<Long>,
         stopRunning: Boolean = DataStore.allowStoppingActiveProfile,
+        deferRouteFallback: Boolean = false,
     ): DeleteOutcome {
         val requested = profileIds.distinct()
         if (requested.isEmpty()) return DeleteOutcome(true, emptyList(), emptyList())
@@ -305,6 +310,7 @@ object ProfileManager {
                     dao.deleteByIds(chunk)
                     deleted.addAll(existing)
                 }
+                if (!deferRouteFallback) fallbackRouteOutboundsLocked(deleted)
                 for (gid in groups) {
                     compactLocked(gid)
                     normalizePinsLocked(gid)
@@ -324,6 +330,23 @@ object ProfileManager {
         return DeleteOutcome(
             ok, deleted, requested.filter { it !in deletedSet }, stopping?.takeIf { ok && it.id in deletedSet }, clearedHops,
         )
+    }
+
+    /**
+     * Route rules and default outbounds naming a deleted profile fall back to the proxy outbound instead of
+     * dangling (an error at build time, or silently direct): the rule keeps routing, through the current node.
+     * Call inside the delete's transaction, or any transaction; returns how many references moved.
+     */
+    internal fun fallbackRouteOutboundsLocked(deletedIds: Collection<Long>): Int {
+        var moved = 0
+        val routeDao = SagerDatabase.routeDao
+        for (id in deletedIds) {
+            if (id <= 0) continue
+            moved += routeDao.replaceRuleOutbound(id, OutboundIds.PROXY)
+            moved += routeDao.replaceDefaultOutbound(id, OutboundIds.PROXY)
+        }
+        if (moved > 0) Logs.i("[Routes] $moved route outbound(s) of deleted profiles fell back to proxy")
+        return moved
     }
 
     // ------------------------------------------------------------------------------------------------ order

@@ -151,7 +151,7 @@ internal object SubscriptionRefresh {
             val order = ArrayList(plan.order)
             for ((position, id) in sticky) order.add(minOf(position, order.size), id)
 
-            val outcome = ProfileManager.batchDeleteProfiles(stale)
+            val outcome = ProfileManager.batchDeleteProfiles(stale, deferRouteFallback = true)
             if (!outcome.ok) {
                 dbError(gid)
                 dbFailed = true
@@ -204,7 +204,7 @@ internal object SubscriptionRefresh {
 
         val filteredOut = parsed.size - servers.size
         if (filteredOut > 0) changeText += "\n" + str(R.string.subs_filtered_out, filteredOut) + "\n"
-        val filtered = SubscriptionFilters.removeFlagged(gid, options) {
+        val filtered = SubscriptionFilters.removeFlagged(gid, options, deferRouteFallback = true) {
             ProfileManager.members(gid).filter { it.id !in stickyIds }
         }
         changeText += filtered.report
@@ -217,7 +217,7 @@ internal object SubscriptionRefresh {
         // The tester always exists in :bg, so this pass is never final.
         var untested: List<Long> = emptyList()
         if (countryRules) {
-            val countries = SubscriptionFilters.applyCountryRules(gid, filter.countries, verdicts, final = false)
+            val countries = SubscriptionFilters.applyCountryRules(gid, filter.countries, verdicts, final = false, deferRouteFallback = true)
             changeText += countries.report
             untested = countries.untested
             disturbed.addAll(countries.deleted)
@@ -431,7 +431,7 @@ internal object SubscriptionRefresh {
         if (DataStore.subClear) {
             Logs.i(str(R.string.subs_clearing))
             val doomed = members.filter { !keptWorking(it) }
-            val outcome = ProfileManager.batchDeleteProfiles(doomed.map { it.id })
+            val outcome = ProfileManager.batchDeleteProfiles(doomed.map { it.id }, deferRouteFallback = true)
             if (!outcome.ok) {
                 val message = str(R.string.subs_db_error_retry)
                 Logs.e(message)

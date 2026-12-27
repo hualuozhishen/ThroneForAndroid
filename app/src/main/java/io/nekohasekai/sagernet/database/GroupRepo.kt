@@ -146,6 +146,8 @@ object GroupRepo {
         if (stopping) SagerNet.stopService()
         val name = dao.getById(id)?.displayName()
         dao.deleteById(id)
+        // Members went by cascade; route rules naming them fall back to the proxy outbound.
+        SagerDatabase.instance.runInTransaction { ProfileManager.fallbackRouteOutboundsLocked(members) }
         SubscriptionCountryVerdicts.clear(id)
         // GroupService.cpp:160-164: the routing profiles its subscription provided go with it.
         if (RouteManager.deleteOwnedBy(id) > 0) {

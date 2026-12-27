@@ -31,7 +31,6 @@ internal object SubscriptionRouteRebind {
      */
     fun rebind(gid: Long, removed: Collection<Long>, names: Map<Long, String>) {
         val orphans = removed.filter { !names[it].isNullOrBlank() }
-        if (orphans.isEmpty()) return
         val byName = HashMap<String, Long>()
         val ambiguous = HashSet<String>()
         for (profile in ProfileManager.members(gid)) {
@@ -51,6 +50,10 @@ internal object SubscriptionRouteRebind {
                 if (count > 0) movedIds.add(old)
                 rebound += count
             }
+            // Whatever could not be rebound by name (gone, renamed, ambiguous) falls back to the proxy
+            // outbound rather than dangling; ids a new profile now owns are left alone.
+            val dangling = removed.filter { ProfileManager.getProfile(it) == null }
+            if (ProfileManager.fallbackRouteOutboundsLocked(dangling) > 0) movedIds.addAll(dangling)
         }
         if (rebound > 0) Logs.i(app.getString(R.string.subs_routes_rebound, rebound))
         if (movedIds.any { ProfileManager.runningUses(it) }) SubscriptionQueue.reloadNeeded(gid)
