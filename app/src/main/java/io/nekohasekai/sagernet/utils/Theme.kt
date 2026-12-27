@@ -35,6 +35,7 @@ object Theme {
     const val BLACK = 21
     const val VERDANT_MINT = 22
     const val WHITE = 23
+    const val SAKURA = 24
 
     private fun defaultTheme() = PINK_SSR
 
@@ -106,6 +107,7 @@ object Theme {
             BLUE_GREY -> R.style.Theme_SagerNet_BlueGrey
             BLACK -> R.style.Theme_SagerNet_Black
             VERDANT_MINT -> R.style.Theme_SagerNet_VerdantMint
+            SAKURA -> R.style.Theme_SagerNet_Sakura
             WHITE ->
                 // White only applies outside night mode; at night it falls back to Black
                 if (usingNightMode()) R.style.Theme_SagerNet_White_Night else R.style.Theme_SagerNet_White
@@ -138,6 +140,7 @@ object Theme {
             BLUE_GREY -> R.style.Theme_SagerNet_Dialog_BlueGrey
             BLACK -> R.style.Theme_SagerNet_Dialog_Black
             VERDANT_MINT -> R.style.Theme_SagerNet_Dialog_VerdantMint
+            SAKURA -> R.style.Theme_SagerNet_Dialog_Sakura
             WHITE ->
                 if (usingNightMode()) R.style.Theme_SagerNet_Dialog_White_Night else R.style.Theme_SagerNet_Dialog_White
             else -> getDialogTheme(defaultTheme())

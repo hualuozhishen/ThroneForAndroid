@@ -39,4 +39,10 @@
     <color name="dialog_button_indigo">#9FA8DA</color>
     <color name="dialog_button_brown">#BCAAA4</color>
     <color name="dialog_button_blue_grey">#B0BEC5</color>
+    <!-- Sakura pink theme at night: deep plum surfaces, pink primary unchanged -->
+    <color name="color_sakura_background">#1F1216</color>
+    <color name="color_sakura_surface">#2A1A20</color>
+    <color name="color_sakura_card_stroke">#6D3A4D</color>
+    <color name="color_sakura_nav_fill">#4A2A38</color>
+    <color name="card_elevated_sakura">#33202A</color>
 </resources>

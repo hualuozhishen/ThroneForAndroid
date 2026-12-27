@@ -708,6 +708,31 @@
         <item name="colorPrimaryDark">@android:color/black</item>
     </style>
 
+    <!-- Sakura pink: pale pink background, sakura primary; night colours come from values-night/colors.xml -->
+    <style name="Theme.SagerNet.Sakura" parent="Theme.SagerNet">
+        <item name="colorPrimary">@color/color_sakura</item>
+        <item name="colorPrimaryDark">@color/color_sakura_dark</item>
+        <item name="colorAccent">@color/color_sakura_accent</item>
+        <item name="android:windowBackground">@color/color_sakura_background</item>
+        <item name="android:colorBackground">@color/color_sakura_background</item>
+        <item name="colorSurface">@color/color_sakura_surface</item>
+        <item name="cardElevatedSurfaceColor">@color/card_elevated_sakura</item>
+        <item name="profileCardStrokeColor">@color/color_sakura_card_stroke</item>
+        <item name="itemShapeFillColor">@color/color_sakura_nav_fill</item>
+        <item name="colorOnPrimary">@color/white</item>
+    </style>
+
+    <style name="Theme.SagerNet.Dialog.Sakura" parent="Theme.SagerNet.Dialog">
+        <item name="colorPrimary">@color/color_sakura</item>
+        <item name="colorPrimaryDark">@color/color_sakura_dark</item>
+        <item name="colorAccent">@color/color_sakura_accent</item>
+        <item name="colorSurface">@color/color_sakura_surface</item>
+        <item name="cardElevatedSurfaceColor">@color/card_elevated_sakura</item>
+        <item name="profileCardStrokeColor">@color/color_sakura_card_stroke</item>
+        <item name="itemShapeFillColor">@color/color_sakura_nav_fill</item>
+        <item name="colorOnPrimary">@color/white</item>
+    </style>
+
     <style name="Theme.SagerNet.Monet" parent="Theme.SagerNet" />
 
     <style name="Theme.SagerNet.Dialog.Monet" parent="Theme.SagerNet.Dialog" />

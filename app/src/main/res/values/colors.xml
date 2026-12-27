@@ -26,6 +26,7 @@
         <item>@color/material_light_black</item>
         <item>@color/color_verdant_mint</item>
         <item>@color/color_white_theme</item>
+        <item>@color/color_sakura</item>
     </integer-array>
 
     <color name="material_amber_500">#FFC107</color>
@@ -104,6 +105,16 @@
     <color name="color_white_night_accent">#757575</color>
     <color name="color_white_theme_nav_fill">#E0E0E0</color>
     <color name="card_elevated_white">#F7F7F7</color>
+
+    <!-- Sakura pink theme (night variants: values-night/colors.xml) -->
+    <color name="color_sakura">#EC407A</color>
+    <color name="color_sakura_dark">#C2185B</color>
+    <color name="color_sakura_accent">#F06292</color>
+    <color name="color_sakura_background">#FFF5F8</color>
+    <color name="color_sakura_surface">#FFFFFF</color>
+    <color name="color_sakura_card_stroke">#F8BBD0</color>
+    <color name="color_sakura_nav_fill">#FCE4EC</color>
+    <color name="card_elevated_sakura">#FCE4EC</color>
 
     <color name="color_ng_black_accent">#9E9E9E</color>
     <color name="color_ng_black_primary">#2B2B2B</color>
