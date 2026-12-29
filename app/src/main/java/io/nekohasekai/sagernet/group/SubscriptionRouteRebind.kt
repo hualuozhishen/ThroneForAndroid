@@ -50,7 +50,7 @@ internal object SubscriptionRouteRebind {
             // Whatever could not be rebound by name (gone, renamed, ambiguous) falls back to the proxy
             // outbound rather than dangling; ids a new profile now owns are left alone.
             val dangling = removed.filter { ProfileManager.getProfile(it) == null }
-            if (ProfileManager.fallbackRouteOutboundsLocked(dangling) > 0) movedIds.addAll(dangling)
+            ProfileManager.fallbackRouteOutboundsLocked(dangling)
         }
         if (rebound > 0) Logs.i(app.getString(R.string.subs_routes_rebound, rebound))
     }
